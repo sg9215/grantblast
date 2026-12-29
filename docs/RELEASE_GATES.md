@@ -40,6 +40,15 @@ instruction-override phrase in SECURITY.md (PF-10), and a destructive pattern in
 an engine comment (PF-13). What the scanner cannot see is the behaviour, which
 is what the test-suite and the independent review covered.
 
+## After the first push
+
+The first CI run on the pull request failed in the replay job's "Reports are
+deterministic" step, while all four test jobs passed. The cause was the workflow
+script: `bash -e` aborted after the first audit because the engine exits 1 when
+it reports findings. The step now captures both exit codes, asserts that both
+are 1, and compares the two reports. The engine was not at fault; the step was
+wrong to assume a zero exit.
+
 ## Verdict before publication
 
 All mandatory gates pass with the evidence above. Publication proceeds as a

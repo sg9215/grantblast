@@ -43,10 +43,15 @@ jobs:
           set -e
           test "$status" -eq 1
           grep -q '"verdict": "CRITICAL"' /tmp/grantblast-report.json
-      - name: Reports are deterministic
+      - name: Reports are deterministic (two audits agree byte for byte)
         run: |
+          set +e   # the engine exits 1 when it reports findings, as it should
           python3 grantblast.py audit -s examples/settings/project.settings.json \
             -r examples/repo -f json --out /tmp/first.json
+          first=$?
           python3 grantblast.py audit -s examples/settings/project.settings.json \
             -r examples/repo -f json --out /tmp/second.json
+          second=$?
+          set -e
+          test "$first" -eq 1 && test "$second" -eq 1
           cmp /tmp/first.json /tmp/second.json
