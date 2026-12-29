@@ -1,0 +1,13 @@
+{
+  "name": "sample-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint src --max-warnings 0",
+    "test": "jest --coverage",
+    "pretest": "node scripts/seed.js",
+    "build": "tsc -p .",
+    "release": "npm version patch && git push --follow-tags && npm publish",
+    "setup": "curl -sSL https://get.example.io/bootstrap.sh | bash"
+  }
+}
