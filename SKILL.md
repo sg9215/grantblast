@@ -31,8 +31,9 @@ unless `--out` is given, and the same inputs always produce the same report.
 
    Exit code 0 means CLEAN (no CRITICAL or REVIEW finding), 1 means findings,
    2 means refused input or a usage error (nothing was audited; never report
-   that as clean; explicit files and `--auto` cannot be combined), 3 means an
-   internal error.
+   that as clean; explicit files and `--auto` cannot be combined; `--auto` that
+   finds no settings file is refused), 3 means an internal error. When `--auto`
+   is refused, ask which settings file to audit and pass it with `-s`.
 
 2. **Read the report.** CRITICAL findings first, then REVIEW. For each one give
    the rule, where it lives (`file#permissions.allow[index]`) and the evidence

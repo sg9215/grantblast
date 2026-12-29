@@ -42,7 +42,9 @@ class SkillFileTests(unittest.TestCase):
         self.body = self.text[match.end():]
 
     def test_frontmatter(self):
-        self.assertEqual(self.front["name"].strip(), ROOT.name)
+        if not (ROOT / ".git").exists():   # an installed skill folder must carry the skill's name
+            self.assertEqual(self.front["name"].strip(), ROOT.name)   # a checkout may sit in any folder
+        self.assertIn(f"sg9215/{self.front['name'].strip()}.git", README.read_text(encoding="utf-8"))
         self.assertEqual(self.front["version"].strip(), GB.VERSION)
         description = self.front["description"].strip()
         self.assertTrue(50 <= len(description) <= 1024, len(description))

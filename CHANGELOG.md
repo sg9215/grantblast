@@ -25,5 +25,5 @@ Initial release.
 - Security: rule text treated as untrusted data (control, bidi and invisible
   characters escaped), bounded reading, refusal instead of a partial audit,
   never writes without `--out`, never overwrites inputs or recipe files.
-- 158 tests: engine internals, adversarial inputs, CLI, documentation
+- 159 tests: engine internals, adversarial inputs, CLI, documentation
   consistency and one regression test per bug found during development.

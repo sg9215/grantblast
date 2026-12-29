@@ -1952,6 +1952,9 @@ def _load_inputs(args: argparse.Namespace, repo: Path, ctx: Ctx) -> None:
             ctx.rules.append(rule)
             if needs_sanitizing(item):
                 ctx.finding("GB-304", rule, detail="control or invisible characters inside the rule")
+    if not any(i["status"] == "read" for i in ctx.inputs):
+        raise Refused("no settings file was found or read (nothing was audited): point -s at a "
+                      "file, or check --home, --repo and GRANTBLAST_MANAGED_DIR")
 
 
 def audit(args: argparse.Namespace) -> tuple[dict[str, Any], list[Path]]:

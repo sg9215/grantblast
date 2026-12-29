@@ -93,7 +93,9 @@ it comes from a managed file; a repository cannot silence the audit by writing
 it into its own settings.
 
 Explicit files (`-s`, `--rules`) cannot be combined with `--auto`: their
-relative precedence cannot be known, so the audit is refused (exit 2).
+relative precedence cannot be known, so the audit is refused (exit 2). So is
+`--auto` when it finds no settings file at all: an audit of nothing is never
+reported as CLEAN.
 
 ## Modes
 

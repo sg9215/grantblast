@@ -12,7 +12,7 @@ on; a gate that was not checked would be marked NOT RUN.
 | No hardcoded credentials | PASS | search of the tree for `github_pat_`, `ghp_`, `AKIA`, `sk-proj-` and private-key headers: no hits anywhere except the marker words this document lists; Skill Foundry PF-15, PF-23 |
 | No unauthorised or unexplained network behaviour | PASS | `test_import_forms_are_allowlisted`, `test_no_process_or_network_calls`; Skill Foundry PF-14, PF-16 |
 | No critical or high-severity security findings remain | PASS | independent review HIGH #1 and all MEDIUM and LOW findings fixed and pinned, see [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md) |
-| All relevant tests pass | PASS | `Ran 158 tests ... OK` on Python 3.10.22, 3.11.18, 3.12.16 and 3.13.5 |
+| All relevant tests pass | PASS | `Ran 159 tests ... OK` on Python 3.10.22, 3.11.18, 3.12.16 and 3.13.5 |
 | Regression tests pass | PASS | `tests/test_regressions.py`: 31 tests, one per defect found |
 | Documentation matches functionality | PASS | `tests/test_docs.py`: taxonomy equals the engine's code table, cited tests exist, README test count equals the suite, no placeholders |
 | Installation instructions checked | PASS | a fresh copy of the tree: `python3 grantblast.py --version` prints `grantblast 1.0.0`; the Usage commands run as written; re-checked from the published clone after the pull request was opened |
@@ -48,6 +48,16 @@ script: `bash -e` aborted after the first audit because the engine exits 1 when
 it reports findings. The step now captures both exit codes, asserts that both
 are 1, and compares the two reports. The engine was not at fault; the step was
 wrong to assume a zero exit.
+
+## After the second push
+
+CI on commit `1bc3289` succeeded in all five jobs (test on 3.10, 3.11, 3.12,
+3.13, and replay). Cloning the published branch under a different folder name
+then exposed two small issues, both fixed before the pull request was left for
+review: a documentation test demanded that the folder equal the skill name,
+which only matters for an installed skill (a checkout may sit in any folder);
+and `--auto` on a machine with no settings files printed CLEAN after auditing
+nothing - it now refuses with exit 2.
 
 ## Verdict before publication
 

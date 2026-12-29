@@ -45,4 +45,4 @@ Defined before implementation, on 2026-12-29.
 
 ## Sizes at release
 
-58 finding codes, 298 programs with a class, 158 tests.
+58 finding codes, 298 programs with a class, 159 tests.

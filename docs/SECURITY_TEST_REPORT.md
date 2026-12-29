@@ -6,7 +6,7 @@ Written on 2026-12-29 from the test-suite as it ran. Command:
 cd tests && python3 -m unittest discover -s . -t . -v
 ```
 
-Result of the final run: `Ran 158 tests ... OK` (0 failures, 0 errors), and
+Result of the final run: `Ran 159 tests ... OK` (0 failures, 0 errors), and
 the same result on Python 3.10.22, 3.11.18, 3.12.16 and 3.13.5 locally, so the
 declared 3.10 floor was run, not assumed. The suite also runs on every push and
 pull request on Python 3.10 to 3.13, see `.github/workflows/ci.yml`.
@@ -54,6 +54,7 @@ the test asserts; the row is PASS because the assertion held in the run above.
 | --- | --- | --- | --- | --- |
 | `test_empty_and_trivial_inputs` | no input flags | usage error, exit 2 | exit 2 | PASS |
 | `test_missing_file_is_a_refusal` | a settings path that does not exist | exit 2 | exit 2 | PASS |
+| `test_auto_with_nothing_to_audit_is_a_refusal` | `--auto` on a machine with no settings files | refused (exit 2), never CLEAN | exit 2, no report | PASS |
 | `test_missing_repo_is_a_refusal` | `-r` pointing at no directory | exit 2 | exit 2 | PASS |
 | `test_missing_target_and_missing_makefile` | a rule naming an absent target; no Makefile at all | INFO GB-207 | GB-207 | PASS |
 

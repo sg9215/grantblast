@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-success)](https://github.com/sg9215/grantblast)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-158%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-159%20passing-brightgreen)](tests/)
 
 A Claude Code permission rule is a prefix pattern. `Bash(make:*)` approves every
 make target without asking, and the pattern cannot see that `make clean` runs
@@ -209,8 +209,9 @@ for tests or for auditing a copy from another machine.
   verdict REVIEW (`GB-220`), never CLEAN.
 - **Fail closed.** Malformed JSON, non-object top level, non-UTF-8, too many
   rules, a missing repository, `--auto` mixed with explicit files (their
-  relative precedence cannot be known): the audit is refused with exit 2 and no
-  report is written. An internal error exits 3.
+  relative precedence cannot be known), `--auto` that finds no settings file:
+  the audit is refused with exit 2 and no report is written. An internal error
+  exits 3.
 - **No false comfort.** A CLEAN verdict means "no flagged rule", not "safe".
   Commands outside the class tables are listed as unassessed.
 
@@ -241,7 +242,7 @@ Read [SECURITY.md](SECURITY.md) for the threat model and limits, and the
 cd tests && python3 -m unittest discover -v
 ```
 
-158 tests: engine internals, adversarial inputs (prompt-injection strings in
+159 tests: engine internals, adversarial inputs (prompt-injection strings in
 rules and recipes, oversized and malformed files, output-overwrite attempts,
 static guarantees), CLI exit codes and formats, documentation consistency, and
 one regression test per bug found during development.

@@ -177,6 +177,16 @@ class InputLimitTests(unittest.TestCase):
         report, code, _ = audit_with([], text='{"permissions": {}}')
         self.assertEqual(code, GB.EXIT_CLEAN)
 
+    def test_auto_with_nothing_to_audit_is_a_refusal(self):
+        # Found after publication: --auto on a machine without settings printed CLEAN.
+        with tempfile.TemporaryDirectory() as d:
+            os.environ["GRANTBLAST_MANAGED_DIR"] = os.path.join(d, "none")
+            try:
+                report, code = run_report(["--auto", "--home", os.path.join(d, "home"), "-r", d])
+            finally:
+                os.environ.pop("GRANTBLAST_MANAGED_DIR", None)
+            self.assertEqual((report, code), (None, GB.EXIT_USAGE))
+
     def test_missing_file_is_a_refusal(self):
         with tempfile.TemporaryDirectory() as d:
             report, code = run_report(["-s", os.path.join(d, "nope.json")])
